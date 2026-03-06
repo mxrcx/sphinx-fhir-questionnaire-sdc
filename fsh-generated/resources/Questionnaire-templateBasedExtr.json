@@ -1,0 +1,93 @@
+{
+  "resourceType": "Questionnaire",
+  "id": "templateBasedExtr",
+  "url": "http://example.org/fhir/QuestionnairesSDC/Questionnaire/templateBasedExtr",
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.3.1937.777.18.27.10"
+    }
+  ],
+  "subjectType": [
+    "Patient"
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-performerType",
+      "valueCode": "Practitioner"
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-extractAllocateId",
+      "valueString": "NewPsaObservationId"
+    }
+  ],
+  "contained": [
+    {
+      "resourceType": "Observation",
+      "id": "psaObservationTemplate",
+      "valueQuantity": {
+        "system": "http://unitsofmeasure.org",
+        "code": "ng/mL",
+        "unit": "ng/mL",
+        "_value": {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue",
+              "valueString": "item.where(linkId = 'psaValue').answer.value"
+            }
+          ]
+        }
+      },
+      "code": {
+        "coding": [
+          {
+            "code": "2857-1",
+            "system": "http://loinc.org",
+            "display": "Prostate specific Ag [Mass/volume] in Serum or Plasma"
+          }
+        ]
+      },
+      "status": "final"
+    }
+  ],
+  "item": [
+    {
+      "extension": [
+        {
+          "extension": [
+            {
+              "valueReference": {
+                "reference": "#psaObservationTemplate"
+              },
+              "url": "template"
+            },
+            {
+              "url": "fullUrl",
+              "valueString": "%NewPsaObservationId"
+            }
+          ],
+          "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract"
+        }
+      ],
+      "item": [
+        {
+          "initial": [
+            {
+              "valueDecimal": 1.23
+            }
+          ],
+          "linkId": "psaValue",
+          "type": "decimal",
+          "text": "Angaben zur PSA-Serologie"
+        }
+      ],
+      "linkId": "psaObservationitem",
+      "text": "Grouperitem für die PSA-Observation",
+      "type": "group"
+    }
+  ],
+  "name": "Template_based_extraction_example",
+  "title": "Example for template-based extraction",
+  "status": "draft",
+  "experimental": false
+}

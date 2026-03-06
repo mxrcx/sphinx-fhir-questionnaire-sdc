@@ -1,0 +1,2 @@
+Output File                           Name               Type      FSH File               Lines
+Questionnaire-templateBasedExtr.json  templateBasedExtr  Instance  psa-templatebased.fsh  23 - 51

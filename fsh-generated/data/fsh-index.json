@@ -1,0 +1,10 @@
+[
+  {
+    "outputFile": "Questionnaire-templateBasedExtr.json",
+    "fshName": "templateBasedExtr",
+    "fshType": "Instance",
+    "fshFile": "psa-templatebased.fsh",
+    "startLine": 23,
+    "endLine": 51
+  }
+]
